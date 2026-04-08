@@ -3,7 +3,7 @@
 import os
 import pytest
 
-from multi_db_mcp.config import (
+from dblens_mcp.config import (
     normalize_client,
     normalize_environment,
     get_db_config,

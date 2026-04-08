@@ -1,4 +1,4 @@
-# Multi-DB MCP Server Dockerfile
+# DBLens MCP Server Dockerfile
 FROM python:3.11-slim
 
 # Set working directory
@@ -34,4 +34,4 @@ ENV MCP_HOST=0.0.0.0
 EXPOSE 8765
 
 # Run the server
-CMD ["python", "-m", "multi_db_mcp.server"]
+CMD ["python", "-m", "dblens_mcp.server"]

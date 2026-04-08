@@ -2,7 +2,7 @@
 
 import pytest
 
-from multi_db_mcp.config import validate_read_only_sql
+from dblens_mcp.config import validate_read_only_sql
 
 
 class TestValidateReadOnlySql:

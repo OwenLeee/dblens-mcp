@@ -3,7 +3,7 @@
 from unittest.mock import MagicMock, patch
 import pytest
 
-from multi_db_mcp.mongo_manager import MongoConnectionManager
+from dblens_mcp.mongo_manager import MongoConnectionManager
 
 
 class TestMongoConnectionManager:
@@ -20,13 +20,13 @@ class TestMongoConnectionManager:
         key = self.manager._get_client_key("acme", "prod")
         assert key == "ACME__PROD"
 
-    @patch("multi_db_mcp.mongo_manager.get_mongo_config")
+    @patch("dblens_mcp.mongo_manager.get_mongo_config")
     def test_get_client_no_config(self, mock_config):
         mock_config.return_value = None
         client = self.manager.get_client("MISSING", "PROD")
         assert client is None
 
-    @patch("multi_db_mcp.mongo_manager.get_mongo_config")
+    @patch("dblens_mcp.mongo_manager.get_mongo_config")
     def test_execute_find_no_config(self, mock_config):
         mock_config.return_value = None
         result = self.manager.execute_find("MISSING", "PROD", "users")

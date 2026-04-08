@@ -1,4 +1,4 @@
-"""Shared test fixtures for multi-db-mcp tests."""
+"""Shared test fixtures for dblens-mcp tests."""
 
 import os
 import pytest

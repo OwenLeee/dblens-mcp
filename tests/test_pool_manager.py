@@ -3,7 +3,7 @@
 from unittest.mock import MagicMock, patch, PropertyMock
 import pytest
 
-from multi_db_mcp.pool_manager import ConnectionPoolManager
+from dblens_mcp.pool_manager import ConnectionPoolManager
 
 
 class TestConnectionPoolManager:
@@ -20,7 +20,7 @@ class TestConnectionPoolManager:
         key = self.manager._get_pool_key("my-app", "qa")
         assert key == "MY_APP__QA"
 
-    @patch("multi_db_mcp.pool_manager.get_db_config")
+    @patch("dblens_mcp.pool_manager.get_db_config")
     def test_execute_query_no_config(self, mock_config):
         """Returns error when no config found."""
         mock_config.return_value = None
@@ -29,8 +29,8 @@ class TestConnectionPoolManager:
         assert "No configuration found" in result["error"]
         assert "MDB_PG_" in result["error"]
 
-    @patch("multi_db_mcp.pool_manager.get_db_config")
-    @patch("multi_db_mcp.pool_manager.pool.ThreadedConnectionPool")
+    @patch("dblens_mcp.pool_manager.get_db_config")
+    @patch("dblens_mcp.pool_manager.pool.ThreadedConnectionPool")
     def test_execute_query_success(self, mock_pool_class, mock_config):
         """Returns rows on successful query."""
         mock_config.return_value = MagicMock(
@@ -58,8 +58,8 @@ class TestConnectionPoolManager:
         assert result["columns"] == ["id", "name"]
         assert result["rows"][0] == {"id": 1, "name": "Alice"}
 
-    @patch("multi_db_mcp.pool_manager.get_db_config")
-    @patch("multi_db_mcp.pool_manager.pool.ThreadedConnectionPool")
+    @patch("dblens_mcp.pool_manager.get_db_config")
+    @patch("dblens_mcp.pool_manager.pool.ThreadedConnectionPool")
     def test_execute_query_with_params(self, mock_pool_class, mock_config):
         """Passes params to cursor.execute."""
         mock_config.return_value = MagicMock(

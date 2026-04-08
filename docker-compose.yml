@@ -1,9 +1,9 @@
 services:
-  multi-db-mcp:
+  dblens-mcp:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: multi-db-mcp
+    container_name: dblens-mcp
     ports:
       - "8765:8765"
     environment:

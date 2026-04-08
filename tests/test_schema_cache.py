@@ -4,7 +4,7 @@ import json
 from datetime import datetime, timedelta
 import pytest
 
-from multi_db_mcp.schema_cache import PersistentSchemaCache, CACHE_TTL_HOURS
+from dblens_mcp.schema_cache import PersistentSchemaCache, CACHE_TTL_HOURS
 
 
 class TestPersistentSchemaCache:

@@ -1,4 +1,4 @@
-"""FastMCP server for multi-database connections (PostgreSQL and MongoDB) with SSE transport."""
+"""DBLens MCP server — read-only PostgreSQL and MongoDB access for AI agents."""
 
 import atexit
 import logging
@@ -8,7 +8,7 @@ from typing import Any, Dict, List
 
 from fastmcp import FastMCP
 
-from multi_db_mcp.config import (
+from dblens_mcp.config import (
     CLIENT_ALIASES,
     ENVIRONMENT_ALIASES,
     _enrich_mongo_entries,
@@ -18,9 +18,9 @@ from multi_db_mcp.config import (
     validate_identifier,
     validate_read_only_sql,
 )
-from multi_db_mcp.mongo_manager import MongoConnectionManager
-from multi_db_mcp.pool_manager import ConnectionPoolManager
-from multi_db_mcp.schema_cache import PersistentSchemaCache
+from dblens_mcp.mongo_manager import MongoConnectionManager
+from dblens_mcp.pool_manager import ConnectionPoolManager
+from dblens_mcp.schema_cache import PersistentSchemaCache
 
 # Load .env file if present
 try:
@@ -75,10 +75,10 @@ signal.signal(signal.SIGTERM, lambda *_: _shutdown())
 
 # Create MCP server
 mcp = FastMCP(
-    name="multi-db-mcp",
+    name="dblens-mcp",
     instructions=(
-        "Multi-DB MCP Server for PostgreSQL and MongoDB connections. "
-        "Supports persistent connection pooling for PostgreSQL and lazy connections for MongoDB. "
+        "DBLens MCP — read-only PostgreSQL and MongoDB access for AI agents. "
+        "Supports connection pooling for PostgreSQL and lazy connections for MongoDB. "
         "Use 'query' for PostgreSQL, 'mongo_query' for MongoDB."
     )
 )
@@ -773,7 +773,7 @@ def main():
     port = int(os.getenv("MCP_PORT", "8765"))
     host = os.getenv("MCP_HOST", "0.0.0.0")
 
-    logger.info(f"Starting Multi-DB MCP Server on {host}:{port}")
+    logger.info(f"Starting DBLens MCP Server on {host}:{port}")
     mcp.run(transport="sse", host=host, port=port)
 
 

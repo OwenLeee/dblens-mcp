@@ -1,4 +1,4 @@
-# Multi-DB MCP Server Dependencies
+# DBLens MCP Server Dependencies
 
 # MCP Framework
 fastmcp>=0.1.0

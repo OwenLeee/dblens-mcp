@@ -1,10 +1,10 @@
-# Multi-DB MCP Server
+# DBLens MCP
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-compatible-purple.svg)](https://modelcontextprotocol.io/)
 
-A production-ready [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that gives AI agents read-only access to **PostgreSQL** and **MongoDB** databases through a unified interface.
+Read-only [MCP](https://modelcontextprotocol.io/) server for **PostgreSQL** and **MongoDB** — safe database access for AI agents.
 
 ## Why This Exists
 
@@ -17,7 +17,7 @@ AI coding agents (Claude Code, Cursor, Windsurf, etc.) need database access for 
 
 ## Features
 
-- **Dual database support** — PostgreSQL + MongoDB through one MCP interface (16 tools)
+- **Dual database support** — PostgreSQL + MongoDB through one MCP server (16 tools)
 - **Dynamic discovery** — no hardcoded client/environment lists; everything is discovered from env vars
 - **Thread-safe PostgreSQL pooling** — `ThreadedConnectionPool` with automatic health validation and connection replacement
 - **Lazy MongoDB clients** — clients are created on first use and reused; failed connections auto-reconnect
@@ -30,7 +30,7 @@ AI coding agents (Claude Code, Cursor, Windsurf, etc.) need database access for 
 
 ```
 ┌─────────────────────────────────────────────────┐
-│              FastMCP Server                      │
+│            DBLens MCP Server                     │
 │         server.py — 16 MCP tools                 │
 │    (SQL validation, identifier checks)           │
 ├────────────────────┬────────────────────────────┤
@@ -56,8 +56,8 @@ AI coding agents (Claude Code, Cursor, Windsurf, etc.) need database access for 
 
 ```bash
 # Clone and install
-git clone https://github.com/yourusername/multi-db-mcp.git
-cd multi-db-mcp
+git clone https://github.com/yourusername/dblens-mcp.git
+cd dblens-mcp
 pip install -r requirements.txt
 pip install -e .
 
@@ -66,7 +66,7 @@ cp .env.example .env
 # Edit .env with your database credentials
 
 # Run
-python -m multi_db_mcp.server
+python -m dblens_mcp.server
 # Server starts on http://localhost:8765
 ```
 
@@ -80,7 +80,7 @@ docker compose up -d --build
 # Server starts on http://localhost:8765
 
 # View logs
-docker logs multi-db-mcp --tail 50
+docker logs dblens-mcp --tail 50
 ```
 
 ## Configuration
@@ -223,7 +223,7 @@ Tests use mocking — no external database connections required.
 ### Project Structure
 
 ```
-src/multi_db_mcp/
+src/dblens_mcp/
 ├── server.py          # FastMCP tool definitions, SQL validation
 ├── config.py          # Env var discovery, Pydantic models, alias resolution
 ├── pool_manager.py    # PostgreSQL ThreadedConnectionPool with health checks
@@ -238,7 +238,7 @@ Add to your Claude Code MCP settings (`.mcp.json` or settings):
 ```json
 {
   "mcpServers": {
-    "multi-db-mcp": {
+    "dblens-mcp": {
       "type": "sse",
       "url": "http://localhost:8765/sse"
     }
@@ -251,7 +251,7 @@ Or if running via Docker, use the container's exposed port:
 ```json
 {
   "mcpServers": {
-    "multi-db-mcp": {
+    "dblens-mcp": {
       "type": "sse",
       "url": "http://host.docker.internal:8765/sse"
     }

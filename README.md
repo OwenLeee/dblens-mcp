@@ -52,21 +52,21 @@ AI coding agents (Claude Code, Cursor, Windsurf, etc.) need database access for 
 
 ## Quick Start
 
-### Option 1: pip install
+### Option 1: pip3 install
 
 ```bash
 # Clone and install
 git clone https://github.com/yourusername/dblens-mcp.git
 cd dblens-mcp
-pip install -r requirements.txt
-pip install -e .
+pip3 install -r requirements.txt
+pip3 install -e .
 
 # Configure databases
 cp .env.example .env
 # Edit .env with your database credentials
 
 # Run
-python -m dblens_mcp.server
+python3 -m dblens_mcp.server
 # Server starts on http://localhost:8765
 ```
 
@@ -200,8 +200,8 @@ Schema and table names in introspection tools are validated against the pattern 
 ### Prerequisites
 
 ```bash
-pip install -r requirements.txt
-pip install -e ".[dev]"
+pip3 install -r requirements.txt
+pip3 install -e ".[dev]"
 ```
 
 ### Lint & Format

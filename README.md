@@ -29,23 +29,23 @@ AI coding agents (Claude Code, Cursor, Windsurf, etc.) need database access for 
 ## Architecture
 
 ```
-┌─────────────────────────────────────────────────┐
-│            DBLens MCP Server                     │
-│         server.py — 16 MCP tools                 │
-│    (SQL validation, identifier checks)           │
-├────────────────────┬────────────────────────────┤
-│    PostgreSQL      │    MongoDB                  │
-│  pool_manager.py   │  mongo_manager.py           │
-│  ThreadedPool      │  Lazy MongoClient           │
-│  health validation │  auto-reconnect             │
-├────────────────────┴────────────────────────────┤
-│                  config.py                       │
+┌──────────────────────────────────────────────────┐
+│              DBLens MCP Server                   │
+│           server.py — 16 MCP tools               │
+│      (SQL validation, identifier checks)         │
+├────────────────────────┬─────────────────────────┤
+│    PostgreSQL          │    MongoDB              │
+│  pool_manager.py       │  mongo_manager.py       │
+│  ThreadedPool          │  Lazy MongoClient       │
+│  health validation     │  auto-reconnect         │
+├────────────────────────┴─────────────────────────┤
+│                    config.py                     │
 │   Dynamic env var discovery (regex scanning)     │
 │   Pydantic models, alias resolution              │
-├─────────────────────────────────────────────────┤
-│               schema_cache.py                    │
+├──────────────────────────────────────────────────┤
+│                 schema_cache.py                  │
 │   File-based JSON cache, 24h TTL                 │
-└─────────────────────────────────────────────────┘
+└──────────────────────────────────────────────────┘
 ```
 
 **Data flow**: MCP tool call → `server.py` validates input → delegates to `pool_manager` or `mongo_manager` → returns results. Schema introspection results are cached by `schema_cache` to avoid redundant queries.

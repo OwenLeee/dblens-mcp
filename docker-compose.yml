@@ -1,0 +1,30 @@
+services:
+  multi-db-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: multi-db-mcp
+    ports:
+      - "8765:8765"
+    environment:
+      - MCP_PORT=8765
+      - MCP_HOST=0.0.0.0
+      # PostgreSQL pool settings
+      - MDB_PG_POOL_MIN=1
+      - MDB_PG_POOL_MAX=5
+      - MDB_PG_POOL_TIMEOUT=30
+      # MongoDB settings
+      - MDB_MONGO_SERVER_SELECTION_TIMEOUT=5000
+      - MDB_MONGO_CONNECT_TIMEOUT=10000
+      - MDB_MONGO_SOCKET_TIMEOUT=60000
+    env_file:
+      - .env
+    volumes:
+      - ./cache:/app/cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8765/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

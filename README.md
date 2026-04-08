@@ -56,7 +56,7 @@ AI coding agents (Claude Code, Cursor, Windsurf, etc.) need database access for 
 
 ```bash
 # Clone and install
-git clone https://github.com/yourusername/dblens-mcp.git
+git clone https://github.com/OwenLeee/dblens-mcp.git
 cd dblens-mcp
 pip3 install -r requirements.txt
 pip3 install -e .

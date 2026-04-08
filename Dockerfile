@@ -27,11 +27,11 @@ RUN mkdir -p /app/cache/schema
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1
-ENV MCP_PORT=8765
+ENV MCP_PORT=8767
 ENV MCP_HOST=0.0.0.0
 
 # Expose port
-EXPOSE 8765
+EXPOSE 8767
 
 # Run the server
 CMD ["python", "-m", "dblens_mcp.server"]

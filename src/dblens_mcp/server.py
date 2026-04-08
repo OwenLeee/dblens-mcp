@@ -770,7 +770,7 @@ def mongo_disconnect(client: str, environment: str) -> dict:
 
 def main():
     """Run the MCP server."""
-    port = int(os.getenv("MCP_PORT", "8765"))
+    port = int(os.getenv("MCP_PORT", "8767"))
     host = os.getenv("MCP_HOST", "0.0.0.0")
     transport = os.getenv("MCP_TRANSPORT", "sse")
 

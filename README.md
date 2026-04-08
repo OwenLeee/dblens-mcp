@@ -67,7 +67,7 @@ cp .env.example .env
 
 # Run
 python3 -m dblens_mcp.server
-# Server starts on http://localhost:8765
+# Server starts on http://localhost:8767
 ```
 
 ### Option 2: Docker
@@ -77,7 +77,7 @@ cp .env.example .env
 # Edit .env with your database credentials
 
 docker compose up -d --build
-# Server starts on http://localhost:8765
+# Server starts on http://localhost:8767
 
 # View logs
 docker logs dblens-mcp --tail 50
@@ -240,7 +240,7 @@ Add to your Claude Code MCP settings (`.mcp.json` or settings):
   "mcpServers": {
     "dblens-mcp": {
       "type": "sse",
-      "url": "http://localhost:8765/sse"
+      "url": "http://localhost:8767/sse"
     }
   }
 }
@@ -253,7 +253,7 @@ Or if running via Docker, use the container's exposed port:
   "mcpServers": {
     "dblens-mcp": {
       "type": "sse",
-      "url": "http://host.docker.internal:8765/sse"
+      "url": "http://host.docker.internal:8767/sse"
     }
   }
 }

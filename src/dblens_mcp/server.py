@@ -769,12 +769,13 @@ def mongo_disconnect(client: str, environment: str) -> dict:
 
 
 def main():
-    """Run the MCP server with SSE transport."""
+    """Run the MCP server."""
     port = int(os.getenv("MCP_PORT", "8765"))
     host = os.getenv("MCP_HOST", "0.0.0.0")
+    transport = os.getenv("MCP_TRANSPORT", "sse")
 
-    logger.info(f"Starting DBLens MCP Server on {host}:{port}")
-    mcp.run(transport="sse", host=host, port=port)
+    logger.info(f"Starting DBLens MCP Server on {host}:{port} ({transport})")
+    mcp.run(transport=transport, host=host, port=port)
 
 
 if __name__ == "__main__":

@@ -5,9 +5,9 @@ services:
       dockerfile: Dockerfile
     container_name: dblens-mcp
     ports:
-      - "8765:8765"
+      - "8767:8767"
     environment:
-      - MCP_PORT=8765
+      - MCP_PORT=8767
       - MCP_HOST=0.0.0.0
       # PostgreSQL pool settings
       - MDB_PG_POOL_MIN=1
@@ -23,7 +23,7 @@ services:
       - ./cache:/app/cache
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8765/health')"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8767/sse')"]
       interval: 30s
       timeout: 10s
       retries: 3

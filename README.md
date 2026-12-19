@@ -8,7 +8,7 @@ Read-only [MCP](https://modelcontextprotocol.io/) server that gives AI agents sa
 
 ## Why it exists
 
-Coding agents (Claude Code, Cursor, Windsurf, …) are far more useful when they can look at real data while debugging, but handing them raw database credentials is risky. DBLens sits between the agent and your databases: one server exposes many PostgreSQL and MongoDB connections across clients and environments, discovered from environment variables, and the PostgreSQL query path rejects anything that isn't a single read-only `SELECT`.
+Coding agents (Claude Code, Cursor, Windsurf, …) are far more useful when they can look at real data while debugging, but handing them raw database credentials is risky. DBLens sits between the agent and your databases: one server exposes many PostgreSQL and MongoDB connections across clients and environments, discovered from environment variables, the PostgreSQL query path rejects anything that isn't a single read-only `SELECT`, and MongoDB aggregations reject the `$out` and `$merge` write stages.
 
 ## Quick start
 
@@ -76,7 +76,7 @@ MCP client ──► server.py (16 tools, input validation)
 
 **Injection-safe introspection.** Schema and table names are validated against `[a-zA-Z_][a-zA-Z0-9_]*`, and `LIKE` filters are passed as bound parameters.
 
-**MongoDB.** The tools only issue `find`, `aggregate`, collection stats and sampling-based schema inference. Aggregation pipelines are not filtered (e.g. `$out` / `$merge`), so connect with a read-only database user; that is good practice for PostgreSQL too.
+**Read-only enforcement (MongoDB).** The tools only issue `find`, `aggregate`, collection stats and sampling-based schema inference. `mongo_aggregate` rejects any pipeline containing the write stages `$out` or `$merge` at any depth, including inside `$facet`, `$lookup` and `$unionWith` sub-pipelines. As defense in depth, still connect with a read-only database user; that is good practice for PostgreSQL too.
 
 **Tools.** PostgreSQL: `query`, `get_tables`, `get_table_schema`, `get_relationships`, `refresh_schema`, `test_connection`, `list_databases`, `list_connections`, `disconnect`. MongoDB: `mongo_query`, `mongo_aggregate`, `mongo_list_collections`, `mongo_get_schema`, `mongo_test_connection`, `mongo_list_connections`, `mongo_disconnect`.
 
@@ -90,7 +90,7 @@ ruff check src/ && black --check src/
 
 ## Status
 
-v1.0, actively maintained. The tool surface is stable. The one known gap is that MongoDB aggregation stages are not filtered (see above).
+v1.0, actively maintained. The tool surface is stable.
 
 ## License
 

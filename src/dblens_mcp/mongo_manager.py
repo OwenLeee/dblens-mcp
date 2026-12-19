@@ -13,6 +13,48 @@ from .config import get_mongo_config, normalize_client, normalize_environment
 
 logger = logging.getLogger(__name__)
 
+# Aggregation stages that write data. Blocked anywhere in the pipeline, including
+# nested sub-pipelines ($facet, $lookup, $unionWith, ...), so mongo_aggregate stays
+# read-only regardless of the database user's permissions.
+WRITE_STAGES = ("$out", "$merge")
+
+
+def _find_write_stage(value: Any) -> Optional[str]:
+    """Recursively search a pipeline structure for a write stage key."""
+    if isinstance(value, dict):
+        for key, sub in value.items():
+            if key in WRITE_STAGES:
+                return key
+            found = _find_write_stage(sub)
+            if found:
+                return found
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            found = _find_write_stage(item)
+            if found:
+                return found
+    return None
+
+
+def validate_read_only_pipeline(pipeline: Any) -> tuple[bool, str]:
+    """Validate that an aggregation pipeline is read-only.
+
+    Blocks the write stages $out and $merge at any nesting depth.
+
+    Returns:
+        Tuple of (is_valid, error_message). error_message is "" when valid.
+    """
+    if not isinstance(pipeline, (list, tuple)):
+        return False, "Pipeline must be a list of stage documents"
+
+    stage = _find_write_stage(pipeline)
+    if stage:
+        return False, (
+            f"Write stage {stage} is not allowed. "
+            "Only read-only aggregation pipelines are permitted."
+        )
+    return True, ""
+
 
 class MongoConnectionManager:
     """Manages MongoDB client connections with lazy initialization.
@@ -184,7 +226,18 @@ class MongoConnectionManager:
         pipeline: List[Dict[str, Any]],
         database: str = None,
     ) -> Dict[str, Any]:
-        """Execute an aggregation pipeline on a MongoDB collection."""
+        """Execute a read-only aggregation pipeline on a MongoDB collection.
+
+        Pipelines containing $out or $merge (at any depth) are rejected.
+        """
+        is_valid, error = validate_read_only_pipeline(pipeline)
+        if not is_valid:
+            return {
+                "success": False,
+                "error": error,
+                "documents": [],
+            }
+
         config = get_mongo_config(client, environment)
         if not config:
             return {

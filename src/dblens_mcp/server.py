@@ -594,7 +594,10 @@ def mongo_aggregate(
     pipeline: List[Dict[str, Any]],
     database: str = None,
 ) -> dict:
-    """Execute an aggregation pipeline on a MongoDB collection.
+    """Execute a read-only aggregation pipeline on a MongoDB collection.
+
+    Write stages ($out, $merge) are rejected, including inside nested
+    sub-pipelines ($facet, $lookup, $unionWith).
 
     Args:
         client: Client code (as configured via environment variables)
